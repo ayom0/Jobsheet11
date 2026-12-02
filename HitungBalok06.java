@@ -4,6 +4,20 @@ import java.util.Scanner;
 
 public class HitungBalok06 {
 
+    static int hitungLuas(int pjg, int lb) {
+        int Luas = pjg * lb;
+        return Luas;
+    }
+
+    static int hitungVolume(int tinggi, int a, int b) {
+        int volume = hitungLuas(a, b) * tinggi;
+        return volume;
+    }
+
+    static int hitungLuasPermukaanBalok(int p, int l, int t) {
+        return 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
+    }
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         int p, l, t, L, vol;
@@ -15,11 +29,28 @@ public class HitungBalok06 {
         System.out.println("Masukkan tinggi");
         t = input.nextInt();
 
-        L = p * l;
-        System.out.println("Luas persegi panjang adalah " + L);
+        L = hitungLuas(p, l);
+        System.out.println("Luas Persegi Panjang adalah " + L);
 
-        vol = p * l * t;
-        System.out.println("Volume balok adalah " + vol);
+        vol = hitungVolume(t, p, l);
+        System.out.println("Volume Balok adalah " + vol);
+
+        // Pengujian 3 balok dengan ukuran berbeda (Pertanyaan No. 4)
+        int[][] dataBalok = {
+            {4, 3, 5},
+            {6, 4, 2},
+            {10, 5, 4}
+        };
+
+        System.out.println("\n=== Validasi 3 Balok Berbeda ===");
+        for (int i = 0; i < dataBalok.length; i++) {
+            int bp = dataBalok[i][0];
+            int bl = dataBalok[i][1];
+            int bt = dataBalok[i][2];
+            System.out.println("Balok " + (i + 1) + " (" + bp + "x" + bl + "x" + bt + ")"
+                + " -> Luas Permukaan: " + hitungLuasPermukaanBalok(bp, bl, bt)
+                + ", Volume: " + hitungVolume(bt, bp, bl));
+        }
 
         input.close();
     }
